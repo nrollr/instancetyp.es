@@ -1,7 +1,7 @@
 {
-    "release": "v2.3.8",
+    "release": "v2.3.9",
     "origin": "https://instancetyp.es/timeline.json",
-    "published": "November 23, 2026",
+    "published": "December 3, 2026",
     "instances": [
         {
             "_index": 1,
@@ -25719,6 +25719,708 @@
             "announcement": {
                 "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-g7-metal-size/",
                 "published": "Nov 23, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1430,
+            "uid": "d79728bf4710f34b",
+            "instance_type": "u8inh-48tb.516xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "November",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/u8i/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-high-memory-u8inh-instances/",
+                "published": "Nov 29, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1431,
+            "uid": "911dbf97ca8bfe71",
+            "instance_type": "x9g.medium",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1432,
+            "uid": "9f524f51296dfa5f",
+            "instance_type": "x9g.large",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1433,
+            "uid": "0d2dd7b1ae1b2780",
+            "instance_type": "x9g.xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1434,
+            "uid": "3e2ffb32ee23867f",
+            "instance_type": "x9g.2xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1435,
+            "uid": "b28f22f98313b4cf",
+            "instance_type": "x9g.4xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1436,
+            "uid": "18cd7f38754da7a0",
+            "instance_type": "x9g.12xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1437,
+            "uid": "1c4f9b26daefc729",
+            "instance_type": "x9g.24xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1438,
+            "uid": "73610b0bfa766f5a",
+            "instance_type": "x9g.48xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1439,
+            "uid": "c5bb224f1f6ac9b4",
+            "instance_type": "x9g.metal-48xl",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1440,
+            "uid": "7e2211b57ad9b3d1",
+            "instance_type": "x9gd.medium",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1441,
+            "uid": "334e645c34050231",
+            "instance_type": "x9gd.large",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1442,
+            "uid": "4487a8953f6fd94d",
+            "instance_type": "x9gd.xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1443,
+            "uid": "6564807c1c936a49",
+            "instance_type": "x9gd.2xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1444,
+            "uid": "b8c2d07601fb7583",
+            "instance_type": "x9gd.4xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1445,
+            "uid": "84e397f21794cfe4",
+            "instance_type": "x9gd.12xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1446,
+            "uid": "a7fa404a66f87ac7",
+            "instance_type": "x9gd.24xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1447,
+            "uid": "3e473eabba2e6d27",
+            "instance_type": "x9gd.48xlarge",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1448,
+            "uid": "dfe73085ea4ee38b",
+            "instance_type": "x9gd.metal-48xl",
+            "instance_category": "Memory Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/x9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1449,
+            "uid": "7306bff8f04c621b",
+            "instance_type": "i9g.large",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1450,
+            "uid": "3af5c52580d81255",
+            "instance_type": "i9g.xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1451,
+            "uid": "28b4796f1115c566",
+            "instance_type": "i9g.2xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1452,
+            "uid": "c84548a2fd1d0e23",
+            "instance_type": "i9g.4xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1453,
+            "uid": "3987ecf6b0f2a4e7",
+            "instance_type": "i9g.8xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1454,
+            "uid": "f5c1b3e48c113adc",
+            "instance_type": "i9g.12xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1455,
+            "uid": "d585753730507986",
+            "instance_type": "i9g.16xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1456,
+            "uid": "d7bd5377d4e722d4",
+            "instance_type": "i9g.24xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1457,
+            "uid": "81b3797056ded1aa",
+            "instance_type": "i9g.48xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1458,
+            "uid": "f9d90147146bcbf9",
+            "instance_type": "i9g.metal-48xl",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1459,
+            "uid": "671e92144c999f9c",
+            "instance_type": "i9ge.large",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1460,
+            "uid": "1615e0936316f2d7",
+            "instance_type": "i9ge.xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1461,
+            "uid": "e86cda51bbf07cd7",
+            "instance_type": "i9ge.2xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1462,
+            "uid": "ace8260b79ca3109",
+            "instance_type": "i9ge.3xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1463,
+            "uid": "7990b363abbbac56",
+            "instance_type": "i9ge.6xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1464,
+            "uid": "ed921db3d8f1981b",
+            "instance_type": "i9ge.12xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1465,
+            "uid": "e88345949104e826",
+            "instance_type": "i9ge.18xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1466,
+            "uid": "a6394004b1e96d2a",
+            "instance_type": "i9ge.24xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1467,
+            "uid": "05696b3f374b8766",
+            "instance_type": "i9ge.48xlarge",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
+            },
+            "blog_post": {
+                "url": null,
+                "published": null
+            }
+        },
+        {
+            "_index": 1468,
+            "uid": "8bd91a6f5eac814c",
+            "instance_type": "i9ge.metal-48xl",
+            "instance_category": "Storage Optimized",
+            "instance_generation": "Current generation",
+            "release_month": "December",
+            "release_year": 2026,
+            "product_page": "https://aws.amazon.com/ec2/instance-types/i9g/",
+            "announcement": {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+                "published": "Dec 1, 2026"
             },
             "blog_post": {
                 "url": null,
