@@ -1,0 +1,12 @@
+# Send the admin path to the SSO portal
+[[redirects]]
+  from = "/admin"
+  to = "https://sso.instancetyp.es"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "https://sso.instancetyp.es"
+  status = 301
+  force = true
