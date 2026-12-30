@@ -1,147 +1,70 @@
 ---
-import ServerIcon from "./Server.astro";
-import timelineData from "../../public/timeline.json";
+import { type YearGroup, toneOf, filterKey } from "../lib/timeline";
+import Marks from "./Marks.astro";
 
 interface Props {
-	year: number;
+	group: YearGroup;
 }
 
-const { year } = Astro.props;
-
-const MONTH_ORDER = [
-	"December", "November", "October", "September",
-	"August", "July", "June", "May",
-	"April", "March", "February", "January",
-];
-
-interface Instance {
-	instance_type: string;
-	instance_category: string;
-	instance_generation: string;
-	release_month: string;
-	release_year: number;
-	product_page: string;
-}
-
-interface FamilyGroup {
-	family: string;
-	instances: string[];
-	productPage: string;
-	generation: string;
-}
-
-interface CategoryGroup {
-	category: string;
-	families: FamilyGroup[];
-}
-
-interface MonthGroup {
-	month: string;
-	categories: CategoryGroup[];
-}
-
-function getFamily(instanceType: string): string {
-	const dotIndex = instanceType.lastIndexOf(".");
-	return dotIndex !== -1 ? instanceType.substring(0, dotIndex) : instanceType;
-}
-
-function getLinkLabel(generation: string): string {
-	return generation === "Previous generation" ? "Previous generation" : "Product page";
-}
-
-function getLinkStyle(generation: string): string {
-	return generation === "Previous generation"
-		? "text-sm text-gray-500 hover:text-gray-900 border-b border-gray-200"
-		: "text-sm font-medium text-gray-600 hover:text-gray-900 border-b border-gray-200";
-}
-
-const yearInstances = (timelineData.instances as Instance[]).filter(
-	(i) => i.release_year === year
-);
-
-const months: MonthGroup[] = [];
-const monthMap = new Map<string, MonthGroup>();
-
-for (const inst of yearInstances) {
-	let monthGroup = monthMap.get(inst.release_month);
-	if (!monthGroup) {
-		monthGroup = { month: inst.release_month, categories: [] };
-		monthMap.set(inst.release_month, monthGroup);
-	}
-
-	const family = getFamily(inst.instance_type);
-
-	// Find or create category group
-	let catGroup = monthGroup.categories.find((c) => c.category === inst.instance_category);
-	if (!catGroup) {
-		catGroup = { category: inst.instance_category, families: [] };
-		monthGroup.categories.push(catGroup);
-	}
-
-	// Find or create family group within category (same product_page + family)
-	let famGroup = catGroup.families.find(
-		(f) => f.family === family && f.productPage === inst.product_page
-	);
-	if (!famGroup) {
-		famGroup = {
-			family,
-			instances: [],
-			productPage: inst.product_page,
-			generation: inst.instance_generation,
-		};
-		catGroup.families.push(famGroup);
-	}
-
-	famGroup.instances.push(inst.instance_type);
-}
-
-// Sort months in descending order
-for (const monthName of MONTH_ORDER) {
-	const group = monthMap.get(monthName);
-	if (group) months.push(group);
-}
+const { group } = Astro.props;
 ---
-<li>
-	<div class="relative pb-8 mt-4">
-		<span class="absolute top-5 left-8 -ml-px h-full w-timeline bg-timeline-100" aria-hidden="true"></span>
-		<div class="relative flex items-start space-x-3">
-			<div class="relative">
-				<button class="flex items-center justify-center rounded bg-aws-100 text-white py-1 px-3">{year}</button>
-			</div>
-		</div>
+<section id={`y${group.year}`} data-year={group.year} class="year-section">
+	<!-- Year row -->
+	<div class="ledger-row rule-t">
+		<Marks bottom={false} />
+		<!-- Spans the row, left-aligned with the result summary above (same 1rem/1.5rem inset).
+		     ml-[-0.045em] cancels the "2" glyph's side bearing so the ink edges line up. -->
+		<h2 class="col-span-full px-4 sm:px-6 ml-[-0.045em] whitespace-nowrap pt-6.5 sm:pt-[24.5px] pb-1.5 sm:pb-1 text-5xl sm:text-6xl font-medium tracking-tighter text-fg tabular-nums leading-none">{group.year}</h2>
 	</div>
-</li>
-{months.map((monthGroup) => (
-<li>
-	<div class="relative pb-8 mt-4">
-		<span class="absolute top-5 left-8 -ml-px h-full w-timeline bg-timeline-100" aria-hidden="true"></span>
-		<div class="relative flex left-3 space-x-3">
-			<div>
-				<div class="relative px-1">
-					<div class="h-8 w-8 bg-gray-100 rounded-full ring-4 ring-white flex items-center justify-center">
-						<ServerIcon />
-					</div>
+
+	{group.months.map((m) => (
+		<div data-month>
+			<!-- Date, dot and category tag share one centre line at md+: the row's 1.5rem top padding plus
+			     half the 34px tag (the date's line box is 34px tall; the dot sits at 1.5rem + 17px) -->
+			<article class="ledger-row rule-t">
+				<div class="px-4 sm:px-6 md:pr-4 pt-5 md:py-6">
+					<p class="text-sm uppercase text-muted leading-6 md:leading-8.5 md:text-right">
+						<span class="font-medium">{m.month}</span> <span class="text-subtle">{group.year}</span>
+					</p>
 				</div>
-			</div>
-			<div class="min-w-0 flex-1 py-0">
-				<div class="flex items-center text-sm font-medium text-gray-600 pt-1.5">{monthGroup.month.toUpperCase()} {year}</div>
-				{monthGroup.categories.map((catGroup) => (
-					<>
-						<div class="mt-8 relative inline-flex items-center rounded-full border border-gray-300 px-3 py-0.5 text-sm">
-							<div class="font-medium text-sm text-gray-600">{catGroup.category}</div>
+				<div class="ledger-mid" aria-hidden="true">
+					<span class="absolute left-[calc(50%+0.5px)] top-10.25 -translate-x-1/2 -translate-y-1/2 size-2.5 rounded-full bg-accent"></span>
+				</div>
+				<div class="px-4 sm:px-6 pt-2 pb-5 md:py-6 flex flex-col gap-12">
+					{m.categories.map((c) => (
+						<div data-cat-group data-tone={toneOf(c.category)}>
+							<h3 class="cat-tag text-[0.9375rem] leading-6 font-semibold text-fg">
+								{c.category}
+							</h3>
+							<ul class="mt-3 flex flex-col gap-8 list-disc pl-4 text-sm leading-6 marker:text-link">
+								{c.families.map((f) => (
+									<li
+										data-row
+										data-cat={filterKey(c.category)}
+										data-gen={f.previous ? "previous" : "current"}
+										data-search={f.instances.join(" ").toLowerCase()}
+									>
+										{f.announcement ? (
+											<a href={f.announcement.url} class="announce" target="_blank" rel="noopener" title={`AWS ${f.announcement.source}${f.announcement.published ? `, ${f.announcement.published}` : ""}`}>AWS announcement<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.59l-6.3 6.3a1 1 0 101.42 1.4L15 6.42V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a>
+										) : (
+											<span class="text-muted">AWS announcement</span>
+										)}
+										<div>
+											<span class="text-muted">{f.instances.length === 1 ? "New instance:" : "New instances:"}</span>{" "}
+											{/* "name, name, name": the comma sits beside the name, so a search match's underline stays off it */}
+											<a href={f.productPage} class="sizes" target="_blank" rel="noopener" title="Product page">{f.instances.map((i, k) => (<><span class="size" data-type={i.toLowerCase()}>{i}</span>{k < f.instances.length - 1 && ", "}</>))}</a>
+											{f.previous && (
+												<span class="inline-block align-middle ml-2 text-[10px] font-medium tracking-wide text-muted border border-line rounded px-1 leading-4" title="Previous generation">Legacy</span>
+											)}
+										</div>
+									</li>
+								))}
+							</ul>
 						</div>
-						{catGroup.families.map((famGroup, famIdx) => (
-							<div class={famIdx === 0 ? "mt-1 mx-3 text-gray-700" : "mt-3 mx-3 text-gray-700"}>
-								<p class="font-light text-sm">Release of {famGroup.instances.length === 1 ? "instance" : "instances"}: <span class="font-medium text-aws-200">{famGroup.instances.join(", ")}</span></p>
-								<span class="relative inline-flex items-center">
-									<a href={famGroup.productPage} class={getLinkStyle(famGroup.generation)}>{getLinkLabel(famGroup.generation)}</a>
-								</span>
-							</div>
-						))}
-					</>
-				))}
-			</div>
+					))}
+				</div>
+			</article>
+			<div class="ledger-gap" aria-hidden="true"><div></div><div class="ledger-mid"></div></div>
 		</div>
-	</div>
-</li>
-))}
+	))}
+</section>

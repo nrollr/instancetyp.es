@@ -1,11 +1,401 @@
 @import "tailwindcss";
 
-@theme {
-  --color-aws-100: #232f3e;
-  --color-aws-200: #1e73be;
-  --color-timeline-100: #dbdbdb;
-  --color-timeline-200: #3298dc;
-  --spacing-timeline: 0.1rem;   
+/* dark: follows the theme button (data-theme), not only the system setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@font-face {
+  font-family: "Reddit Mono";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/RedditMono-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-Latin.woff2") format("woff2");
 }
 
-@config "../../tailwind.config.mjs";
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --topbar: #fcfcfc;
+  --surface: #ffffff;
+  --surface-2: #f7f8f9;
+  --border: #e6e8eb;
+  --hairline: rgba(3, 7, 18, 0.08);
+  --pattern: rgba(3, 7, 18, 0.05);
+  --border-strong: #cdd4dc;
+  --fg: #111827;
+  --fg-muted: #4b5563;
+  --fg-subtle: #8a94a3;
+  --accent: #ff9900;
+  --ink: #232f3e;
+  --link: #1e6fc4;
+  --ring: rgba(30, 111, 196, 0.35);
+
+  --tone-blue: #2563eb;
+  --tone-orange: #ea7a0c;
+  --tone-violet: #7c3aed;
+  --tone-teal: #0d9488;
+  --tone-pink: #db2777;
+  --tone-red: #dc2626;
+  --tone-slate: #64748b;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #030712;
+  --topbar: #030712;
+  --surface: #0b1018;
+  --surface-2: #121924;
+  --border: #1e2633;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --pattern: rgba(255, 255, 255, 0.07);
+  --border-strong: #334155;
+  --fg: #e8edf3;
+  --fg-muted: #a6b0bd;
+  --fg-subtle: #6b7685;
+  --accent: #ffad33;
+  --ink: #e8edf3;
+  --link: #6cb2ff;
+  --ring: rgba(108, 178, 255, 0.4);
+
+  --tone-blue: #60a5fa;
+  --tone-orange: #fb923c;
+  --tone-violet: #a78bfa;
+  --tone-teal: #2dd4bf;
+  --tone-pink: #f472b6;
+  --tone-red: #f87171;
+  --tone-slate: #94a3b8;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-hairline: var(--hairline);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-link: var(--link);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Category tones ---------- */
+[data-tone] { --tone: var(--tone-slate); }
+[data-tone="blue"] { --tone: var(--tone-blue); }
+[data-tone="orange"] { --tone: var(--tone-orange); }
+[data-tone="violet"] { --tone: var(--tone-violet); }
+[data-tone="teal"] { --tone: var(--tone-teal); }
+[data-tone="pink"] { --tone: var(--tone-pink); }
+[data-tone="red"] { --tone: var(--tone-red); }
+
+/* ---------- Components ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--border-strong); color: var(--fg); }
+.chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tone, var(--fg)) 45%, transparent);
+  background: color-mix(in srgb, var(--tone, var(--fg)) 12%, var(--surface));
+  color: var(--fg);
+}
+.chip-dark,
+.chip-dark:hover { background: #000; border-color: #000; color: #fff; }
+.chip-dark:hover { background: #262626; }
+/* Inverted in dark mode, like the primary button */
+[data-theme="dark"] .chip-dark { background: #fff; border-color: #fff; color: #000; }
+[data-theme="dark"] .chip-dark:hover { background: #e5e5e5; }
+
+/* Category heading in the timeline: a squircle tag on the search band's tint.
+   Browsers without corner-shape get a plain rounded corner of similar weight. */
+.cat-tag {
+  display: inline-flex;
+  padding: 0.25rem 1.25rem 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--topbar);
+}
+@supports (corner-shape: squircle) {
+  .cat-tag { border-radius: 14px; corner-shape: squircle; }
+}
+
+/* Instance names in a timeline row: one link to the product page, blue on hover like the announcement link before them. */
+.sizes {
+  font-weight: 500;
+  color: #000;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+[data-theme="dark"] .sizes { color: var(--fg); }
+.sizes:hover,
+[data-theme="dark"] .sizes:hover { color: var(--link); }
+.size { white-space: nowrap; }
+/* A search hit: an accent underline. */
+.size.match {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* "AWS announcement" before the instance names: the names' colors the other way round, blue first. */
+.announce {
+  white-space: nowrap;
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.announce:hover { color: #000; }
+[data-theme="dark"] .announce:hover { color: var(--fg); }
+.announce svg {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 0 0.125rem 0 0.25rem;
+  vertical-align: -0.125em;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Page frame (centered column) ---------- */
+.frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+.frame > * { grid-column: 1; }
+@media (min-width: 768px) {
+  .frame {
+    --gutter: 2.5rem;
+    grid-template-columns: var(--gutter) minmax(0, 72rem) var(--gutter);
+    justify-content: center;
+  }
+  .frame { position: relative; }
+  /* Hairlines down both column edges, from under the top bar to the bottom; the corner marks sit on them */
+  .frame::before,
+  .frame::after {
+    --col: min(72rem, 100% - 2 * var(--gutter));
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 3.5rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--hairline);
+    pointer-events: none;
+  }
+  .frame::before { left: calc((100% - var(--col)) / 2); }
+  .frame::after { right: calc((100% - var(--col)) / 2); }
+  /* The sticky toolbar spans the frame and covers the lines, so it draws them again on top of its glass */
+  #toolbar::before,
+  #toolbar::after {
+    --col: min(72rem, 100% - 2 * var(--gutter));
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--hairline);
+    pointer-events: none;
+  }
+  #toolbar::before { left: calc((100% - var(--col)) / 2); }
+  #toolbar::after { right: calc((100% - var(--col)) / 2); }
+  .frame > * { grid-column: 2; }
+  .frame > .span-full { grid-column: 1 / -1; }
+}
+
+/* Top bar and footer: their own tint, bled out to the window edges */
+.bar-bg {
+  background: var(--topbar);
+  box-shadow: 0 0 0 100vmax var(--topbar);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Stretches a row out to the window edges (the frame clips any overflow) */
+.full-bleed { margin-inline: calc((100% - 100vw) / 2); }
+
+/* Container used by full-width rows so their content lines up with the column */
+.wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+@media (min-width: 768px) { .wrap { max-width: calc(72rem + 5rem); padding-inline: 4rem; } }
+
+/* ---------- Patterns ---------- */
+.pattern-hatch {
+  background-image: repeating-linear-gradient(315deg, var(--pattern) 0, var(--pattern) 1px, transparent 0, transparent 50%);
+  background-size: 10px 10px;
+  background-attachment: fixed;
+}
+.pattern-dots {
+  background-image: radial-gradient(var(--pattern) 1px, transparent 0);
+  background-size: 10px 10px;
+}
+
+/* Isometric line grid behind the hero illustration: 2:1 diagonals, the same slope as the figure's floor */
+.line-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 0L96 48M0 48L96 0' stroke='%23030712' stroke-opacity='.08' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+  background-position: center center;
+}
+/* Fades in from the top and from the left; full strength at the bottom and right edges */
+.line-grid-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%), linear-gradient(to right, transparent, black 25%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, black 30%), linear-gradient(to right, transparent, black 25%);
+  mask-composite: intersect;
+}
+:root[data-theme="dark"] .line-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 0L96 48M0 48L96 0' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+}
+
+/* ---------- Ledger timeline (date | channel | body) ---------- */
+.ledger-row,
+.ledger-gap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ledger-mid { display: none; }
+.ledger-gap { height: 1.5rem; }
+@media (min-width: 768px) {
+  .ledger-row,
+  .ledger-gap { grid-template-columns: 11rem 1.75rem minmax(0, 1fr); }
+  .ledger-mid {
+    display: block;
+    position: relative;
+  }
+  /* One hairline down the middle of the channel; the month dots sit on it */
+  .ledger-mid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--hairline);
+  }
+  .ledger-gap { height: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .ledger-row,
+  .ledger-gap { grid-template-columns: 14rem 1.75rem minmax(0, 1fr); }
+}
+
+/* Full-bleed hairlines above / below a row */
+.rule-t, .rule-b, .rule-y { position: relative; }
+.rule-t::before, .rule-y::before,
+.rule-b::after, .rule-y::after {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background: var(--hairline);
+  pointer-events: none;
+}
+.rule-t::before, .rule-y::before { top: 0; }
+.rule-b::after, .rule-y::after { bottom: 0; }
+
+/* Tiny annotation label, like a code comment above a heading */
+.annot {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--fg-subtle);
+  opacity: 0.8;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn svg { width: 0.875rem; height: 0.875rem; transition: transform 0.15s; }
+.btn:hover svg { transform: translateX(2px); }
+.btn-primary {
+  background: #000;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.btn-primary:hover { background: #262626; }
+/* Inverted in dark mode so the button stays visible on the dark page */
+[data-theme="dark"] .btn-primary { background: #fff; color: #000; }
+[data-theme="dark"] .btn-primary:hover { background: #e5e5e5; }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.btn-secondary:hover { border-color: var(--border-strong); }
+
+/* ---------- Corner markers where section frames cross the column edges ---------- */
+.mark {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+}
+@media (min-width: 768px) { .mark { display: block; } }

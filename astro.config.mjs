@@ -10,5 +10,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://instancetyp.es/',
-  integrations: [sitemap()]
+  integrations: [sitemap()],
+  devToolbar: {
+    enabled: false,
+  },
 });

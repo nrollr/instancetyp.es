@@ -1,0 +1,11 @@
+---
+// Small accent circles on the corners of a framed row, centred on its 1px edge lines. The parent must be positioned.
+interface Props {
+	bottom?: boolean;
+}
+const { bottom = true } = Astro.props;
+---
+<span class="mark left-[-3.5px] top-[-3.5px]" aria-hidden="true"></span>
+<span class="mark right-[-3.5px] top-[-3.5px]" aria-hidden="true"></span>
+{bottom && <span class="mark left-[-3.5px] bottom-[-3.5px]" aria-hidden="true"></span>}
+{bottom && <span class="mark right-[-3.5px] bottom-[-3.5px]" aria-hidden="true"></span>}
