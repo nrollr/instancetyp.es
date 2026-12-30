@@ -15,10 +15,8 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/InterVariable.woff2") format("woff2");
+  src: url("/fonts/InterVariable-Latin.woff2") format("woff2");
 }
-
-@config "../../tailwind.config.mjs";
 
 /* ---------- Design tokens ---------- */
 :root {
@@ -34,7 +32,6 @@
   --fg-muted: #4b5563;
   --fg-subtle: #8a94a3;
   --accent: #ff9900;
-  --accent-ink: #b45f00;
   --ink: #232f3e;
   --link: #1e6fc4;
   --ring: rgba(30, 111, 196, 0.35);
@@ -63,7 +60,6 @@
   --fg-muted: #a6b0bd;
   --fg-subtle: #6b7685;
   --accent: #ffad33;
-  --accent-ink: #ffbf5e;
   --ink: #e8edf3;
   --link: #6cb2ff;
   --ring: rgba(108, 178, 255, 0.4);
@@ -93,7 +89,6 @@
   --color-muted: var(--fg-muted);
   --color-subtle: var(--fg-subtle);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-ink: var(--ink);
   --color-link: var(--link);
 }
@@ -126,15 +121,6 @@ body {
 [data-tone="pink"] { --tone: var(--tone-pink); }
 [data-tone="red"] { --tone: var(--tone-red); }
 
-.tone-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--tone);
-  flex: none;
-}
-.tone-bar { background: var(--tone); }
-
 /* ---------- Components ---------- */
 .chip {
   display: inline-flex;
@@ -165,7 +151,6 @@ body {
 /* Inverted in dark mode, like the primary button */
 [data-theme="dark"] .chip-dark { background: #fff; border-color: #fff; color: #000; }
 [data-theme="dark"] .chip-dark:hover { background: #e5e5e5; }
-.chip .count { color: var(--fg-subtle); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
 
 /* Category heading in the timeline: a squircle tag on the search band's tint.
    Browsers without corner-shape get a plain rounded corner of similar weight. */
@@ -212,12 +197,6 @@ body {
   height: 0.875rem;
   margin: 0 0.125rem 0 0.25rem;
   vertical-align: -0.125em;
-}
-
-.glass {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
 }
 
 .no-scrollbar { scrollbar-width: none; }
@@ -420,8 +399,3 @@ body {
   pointer-events: none;
 }
 @media (min-width: 768px) { .mark { display: block; } }
-
-/* ---------- Soft accent glow behind a panel ---------- */
-.glow {
-  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
-}

@@ -71,11 +71,6 @@ export function getFamily(instanceType: string): string {
 	return dot !== -1 ? instanceType.substring(0, dot) : instanceType;
 }
 
-export function getSize(instanceType: string): string {
-	const dot = instanceType.lastIndexOf(".");
-	return dot !== -1 ? instanceType.substring(dot + 1) : instanceType;
-}
-
 export const release: string = timelineData.release;
 export const published: string = timelineData.published;
 export const instances = timelineData.instances as Instance[];

@@ -1,23 +1,28 @@
-DROP TABLE IF EXISTS `EC2-releases`;
+-- -------------------------------------------------------------
+-- Database: postgres
+-- Generation Time: 2026-12-30 20:35:00.7900
+-- -------------------------------------------------------------
 
-CREATE TABLE `EC2-releases` (
-  `_index` int NOT NULL,
-  `uid` varchar(255) NOT NULL DEFAULT '',
-  `instance_type` varchar(255) DEFAULT NULL,
-  `instance_category` varchar(255) DEFAULT NULL,
-  `instance_generation` varchar(255) DEFAULT NULL,
-  `release_month` varchar(255) DEFAULT NULL,
-  `release_year` varchar(255) DEFAULT NULL,
-  `product_page` varchar(255) DEFAULT NULL,
-  `announcement_url` varchar(255) DEFAULT NULL,
-  `announcement_published` varchar(255) DEFAULT NULL,
-  `blog_post_url` varchar(255) DEFAULT NULL,
-  `blog_post_published` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`_index`),
-  UNIQUE KEY `uid` (`uid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category`, `instance_generation`, `release_month`, `release_year`, `product_page`, `announcement_url`, `announcement_published`, `blog_post_url`, `blog_post_published`) VALUES
+DROP TABLE IF EXISTS "public"."Instances";
+-- Table Definition
+CREATE TABLE "public"."Instances" (
+    "_index" int8 NOT NULL,
+    "uid" varchar NOT NULL,
+    "instance_type" varchar,
+    "instance_category" varchar,
+    "instance_generation" varchar,
+    "release_month" varchar,
+    "release_year" varchar,
+    "product_page" varchar,
+    "announcement_url" varchar,
+    "announcement_published" varchar,
+    "blog_post_url" varchar,
+    "blog_post_published" varchar,
+    PRIMARY KEY ("_index")
+);
+
+INSERT INTO "public"."Instances" ("_index", "uid", "instance_type", "instance_category", "instance_generation", "release_month", "release_year", "product_page", "announcement_url", "announcement_published", "blog_post_url", "blog_post_published") VALUES
 (1, '451c1cd49a2f955d', 'm1.small', 'General Purpose', 'Previous generation', 'August', '2006', 'https://aws.amazon.com/ec2/previous-generation/', 'https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta/', 'Aug 24, 2006', NULL, NULL),
 (2, '85589f23e811f229', 'm1.large', 'General Purpose', 'Previous generation', 'October', '2007', 'https://aws.amazon.com/ec2/previous-generation/', 'https://aws.amazon.com/about-aws/whats-new/2007/10/22/amazon-ec2-now-in-unlimited-beta-and-launching-new-instance-types/', 'Oct 22, 2007', 'https://aws.amazon.com/blogs/aws/amazon-ec2-gets/', 'Oct 16, 2007'),
 (3, 'db881dc65b70a128', 'm1.xlarge', 'General Purpose', 'Previous generation', 'October', '2007', 'https://aws.amazon.com/ec2/previous-generation/', 'https://aws.amazon.com/about-aws/whats-new/2007/10/22/amazon-ec2-now-in-unlimited-beta-and-launching-new-instance-types/', 'Oct 22, 2007', 'https://aws.amazon.com/blogs/aws/amazon-ec2-gets/', 'Oct 16, 2007'),
@@ -518,6 +523,8 @@ INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category
 (498, '745ff15fada50f02', 'x2idn.32xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022'),
 (499, 'd721fbea6bb0d9a2', 'x2iedn.xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022'),
 (500, '7c3f9e83d6312a49', 'x2iedn.2xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022');
+
+INSERT INTO "public"."Instances" ("_index", "uid", "instance_type", "instance_category", "instance_generation", "release_month", "release_year", "product_page", "announcement_url", "announcement_published", "blog_post_url", "blog_post_published") VALUES
 (501, 'd043ba49b515ff26', 'x2iedn.4xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022'),
 (502, 'b837d079e0d684d3', 'x2iedn.8xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022'),
 (503, '3c9ad7fa87e00d03', 'x2iedn.16xlarge', 'Memory Optimized', 'Current generation', 'March', '2022', 'https://aws.amazon.com/ec2/instance-types/x2i/', 'https://aws.amazon.com/about-aws/whats-new/2022/03/amazon-ec2-x2idn-x2iedn-instances/', 'Mar 10, 2022', 'https://aws.amazon.com/blogs/aws/new-amazon-ec2-x2idn-and-x2iedn-instances-for-memory-intensive-workloads-with-higher-network-bandwidth/', 'Mar 10, 2022'),
@@ -1018,6 +1025,8 @@ INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category
 (998, '8f3c613d23d081db', 'm8i-flex.16xlarge', 'General Purpose', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-m8i-and-m8i-flex-instances-generally-available/', 'Aug 28, 2025', 'https://aws.amazon.com/blogs/aws/new-general-purpose-amazon-ec2-m8i-and-m8i-flex-instances-are-now-available/', 'Aug 28, 2025'),
 (999, 'e4b64e209f3a2afc', 'i8ge.large', 'Storage Optimized', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/i8g/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-i8ge-instances-generally-available/', 'Aug 29, 2025', NULL, NULL),
 (1000, 'e1c29463dfda4f36', 'i8ge.xlarge', 'Storage Optimized', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/i8g/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-i8ge-instances-generally-available/', 'Aug 29, 2025', NULL, NULL);
+
+INSERT INTO "public"."Instances" ("_index", "uid", "instance_type", "instance_category", "instance_generation", "release_month", "release_year", "product_page", "announcement_url", "announcement_published", "blog_post_url", "blog_post_published") VALUES
 (1001, '6f1cc8a38ce51c93', 'i8ge.2xlarge', 'Storage Optimized', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/i8g/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-i8ge-instances-generally-available/', 'Aug 29, 2025', NULL, NULL),
 (1002, 'c59bd9947e72e763', 'i8ge.3xlarge', 'Storage Optimized', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/i8g/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-i8ge-instances-generally-available/', 'Aug 29, 2025', NULL, NULL),
 (1003, '5134bf8ca14532b3', 'i8ge.6xlarge', 'Storage Optimized', 'Current generation', 'August', '2025', 'https://aws.amazon.com/ec2/instance-types/i8g/', 'https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-ec2-i8ge-instances-generally-available/', 'Aug 29, 2025', NULL, NULL),
@@ -1235,7 +1244,7 @@ INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category
 (1215, '3eb981650b714c4f', 'c8in.48xlarge', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
 (1216, '11ce337852612f8e', 'c8in.96xlarge', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
 (1217, 'c1624edec3323307', 'c8in.metal-48xl', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
-(1218, 'bee1113e13ebd4c4', 'c8in.metal-96xl', 'Compute Optimized', 'Compute Optimized', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
+(1218, 'bee1113e13ebd4c4', 'c8in.metal-96xl', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
 (1219, '8e1a7f545c7a7196', 'c8ib.large', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
 (1220, '16aef4a3fcb4983b', 'c8ib.xlarge', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
 (1221, 'c3338e606a88a2a5', 'c8ib.2xlarge', 'Compute Optimized', 'Current generation', 'April', '2026', 'https://aws.amazon.com/ec2/instance-types/c8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-ec2-c8in-c8ib-instances-ga/', 'Apr 16, 2026', NULL, NULL),
@@ -1352,8 +1361,8 @@ INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category
 (1332, 'd7f4001a77090ad6', 'mac-m3ultra.metal', 'General Purpose', 'Current generation', 'May', '2026', 'https://aws.amazon.com/ec2/instance-types/mac/', 'https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-ec2-m3-ultra-mac-instances-generally-available/', 'May 14, 2026', NULL, NULL),
 (1333, '709cb608a41fae52', 'm8in.metal-48xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
 (1334, '28fca5e0db9924b6', 'm8in.metal-96xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
-(1335, 'f7a8b45563e539b9', 'm8ib.metal-48xlarge', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
-(1336, '5f0cb3034a622e87', 'm8ib.metal-96xlarge', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
+(1335, 'f7a8b45563e539b9', 'm8ib.metal-48xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
+(1336, '5f0cb3034a622e87', 'm8ib.metal-96xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
 (1337, 'bc69ed29dd8a70d9', 'm8idb.metal-48xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
 (1338, '3c57d9dec5b94258', 'm8idb.metal-96xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
 (1339, '2db08f55021facf3', 'm8idn.metal-48xl', 'General Purpose', 'Current generation', 'June', '2026', 'https://aws.amazon.com/ec2/instance-types/m8i/', 'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-ec2-metal-sizes-network-EBS/', 'Jun 9, 2026', NULL, NULL),
@@ -1486,3 +1495,9 @@ INSERT INTO `EC2-releases` (`_index`, `uid`, `instance_type`, `instance_category
 (1466, 'a6394004b1e96d2a', 'i9ge.24xlarge', 'Storage Optimized', 'Current generation', 'December', '2026', 'https://aws.amazon.com/ec2/instance-types/i9g/', 'https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/', 'Dec 1, 2026', NULL, NULL),
 (1467, '05696b3f374b8766', 'i9ge.48xlarge', 'Storage Optimized', 'Current generation', 'December', '2026', 'https://aws.amazon.com/ec2/instance-types/i9g/', 'https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/', 'Dec 1, 2026', NULL, NULL),
 (1468, '8bd91a6f5eac814c', 'i9ge.metal-48xl', 'Storage Optimized', 'Current generation', 'December', '2026', 'https://aws.amazon.com/ec2/instance-types/i9g/', 'https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/', 'Dec 1, 2026', NULL, NULL);
+
+
+
+-- Indices
+CREATE UNIQUE INDEX "EC2-releases_uid_key" ON public."Instances" USING btree (uid);
+CREATE UNIQUE INDEX "EC2-releases_pkey" ON public."Instances" USING btree (_index);

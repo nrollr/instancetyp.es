@@ -126,7 +126,7 @@ const chips = filterChips();
 		let shown = 0;
 
 		for (const row of rows) {
-			// "other" is the Legacy filter: it also takes every release with the "legacy" tag
+			// "other" is the Legacy filter: it also takes every release with the "Legacy" tag
 			const okCat = state.cats.size === 0 || state.cats.has(row.dataset.cat!) || (state.cats.has("other") && row.dataset.gen === "previous");
 			let okSearch = true;
 			const sizes = row.querySelectorAll<HTMLElement>("[data-type]");

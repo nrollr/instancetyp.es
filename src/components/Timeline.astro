@@ -54,7 +54,7 @@ const { group } = Astro.props;
 											{/* "name, name, name": the comma sits beside the name, so a search match's underline stays off it */}
 											<a href={f.productPage} class="sizes" target="_blank" rel="noopener" title="Product page">{f.instances.map((i, k) => (<><span class="size" data-type={i.toLowerCase()}>{i}</span>{k < f.instances.length - 1 && ", "}</>))}</a>
 											{f.previous && (
-												<span class="inline-block align-middle ml-2 text-[10px] font-medium tracking-wide text-subtle border border-line rounded px-1 leading-4" title="Previous generation">legacy</span>
+												<span class="inline-block align-middle ml-2 text-[10px] font-medium tracking-wide text-muted border border-line rounded px-1 leading-4" title="Previous generation">Legacy</span>
 											)}
 										</div>
 									</li>
