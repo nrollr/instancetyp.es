@@ -2,22 +2,223 @@
 import Header from "../components/Header.astro";
 import TimelineYear from "../components/Timeline.astro";
 import Main from "../layouts/Main.astro";
+import { buildTimeline, filterChips, instances } from "../lib/timeline";
 
-const years = Array.from({ length: 2026 - 2006 + 1 }, (_, i) => 2026 - i);
+const years = buildTimeline();
+const chips = filterChips();
 ---
 <Main>
-	<div class="bg-aws-100 mx-auto h-2 w-full"></div>
+<div class="frame">
+
 	<Header />
-	<main>
-		<div class="flex justify-center w-full mx-auto">
-			<!-- TIMELINE -->
-			<div class="flow-root px-2 ml-6">
-				<ul class="-mb-8 mt-12">
-					{years.map((year) => (
-						<TimelineYear year={year} />
-					))}
-				</ul>
+
+	<!-- Tinted band above the toolbar (the toolbar itself stays compact when it sticks) -->
+	<div class="span-full full-bleed bg-(--topbar) h-16" aria-hidden="true"></div>
+
+	<!-- Sticky toolbar (full width) -->
+	<div id="toolbar" class="span-full full-bleed bg-(--topbar) sticky top-0 z-30">
+		<div class="wrap py-3 space-y-3">
+			<div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+				<label class="relative flex-1">
+					<span class="sr-only">Search instance types</span>
+					<svg class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-subtle pointer-events-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.45 4.39l3.08 3.08a.75.75 0 11-1.06 1.06l-3.08-3.08A7 7 0 012 9z" clip-rule="evenodd"/></svg>
+					<input
+						id="search"
+						type="search"
+						autocomplete="off"
+						spellcheck="false"
+						placeholder="Search instance types, eg. x9g, r9gd.2xlarge ..."
+						class="w-full h-10 pl-9 pr-12 rounded-xl border border-line bg-surface text-sm text-fg placeholder:text-subtle outline-none focus:border-link focus:ring-4 focus:ring-(--ring) transition-shadow"
+					/>
+					<kbd class="hidden sm:grid absolute right-2.5 top-1/2 -translate-y-1/2 h-5 min-w-5 px-1.5 place-items-center rounded border border-line text-[11px] font-mono text-subtle">/</kbd>
+				</label>
+			</div>
+
+			<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Category">
+				{chips.map((c) => (
+					<button type="button" class="chip" data-tone={c.tone} data-cat-filter={c.key} aria-pressed="false">
+						{c.label}
+					</button>
+				))}
+				<button type="button" id="reset" class="chip chip-dark" hidden>Clear filters</button>
+			</div>
+		</div>
+	</div>
+
+	<main id="timeline-top">
+		<div class="min-w-0">
+			<!-- Result count, aligned with the search field, just above the first year's line -->
+			<div class="full-bleed bg-(--topbar) pt-16 pb-4 md:pt-20">
+				<p id="result-summary" class="wrap text-sm text-muted leading-5" aria-live="polite">
+					Showing all <strong class="text-fg tabular-nums">{instances.length.toLocaleString("en-US")}</strong> instance types
+				</p>
+			</div>
+
+			<div id="timeline">
+				{years.map((y) => <TimelineYear group={y} />)}
+			</div>
+
+			<div id="empty" hidden class="mx-4 sm:mx-6 my-10 rounded-2xl border border-dashed border-line-strong py-16 px-6 text-center">
+				<p class="text-base font-medium text-fg">No instance types match your filters</p>
+				<p class="mt-1 text-sm text-muted">Try a shorter search term or clear the category filters.</p>
+				<button type="button" id="empty-reset" class="mt-5 chip mx-auto">Clear all filters</button>
 			</div>
 		</div>
 	</main>
+
+	<div class="span-full full-bleed rule-y h-5 pattern-hatch" aria-hidden="true"></div>
+	<footer class="span-full bar-bg">
+		<div class="wrap py-12 grid gap-8 sm:grid-cols-[2fr_1fr_1fr] text-sm">
+			<div>
+				<p class="font-semibold text-fg">instancetyp.es</p>
+				<p class="mt-2 text-muted max-w-md">
+					Based on publicly available information shared by AWS. Not maintained by nor affiliated with Amazon or Amazon Web Services.
+				</p>
+			</div>
+			<div>
+				<p class="font-medium text-fg">Sources</p>
+				<ul class="mt-2 space-y-1.5 text-muted">
+					<li><a class="hover:text-link" href="https://aws.amazon.com/ec2">Amazon EC2</a></li>
+					<li><a class="hover:text-link" href="https://aws.amazon.com/blogs/aws/ec2-instance-history/">EC2 instance history</a></li>
+					<li><a class="hover:text-link" href="https://aws.amazon.com/new/">What's New with AWS</a></li>
+				</ul>
+			</div>
+			<div>
+				<p class="font-medium text-fg">Project</p>
+				<ul class="mt-2 space-y-1.5 text-muted">
+					<li><a class="hover:text-link" href="https://github.com/nrollr/ec2-timeline">GitHub</a></li>
+					<li><a class="hover:text-link" href="https://github.com/nrollr/ec2-timeline/issues">Report an issue</a></li>
+					<li><a class="hover:text-link" href="/timeline.json" target="_blank" rel="noopener">timeline.json</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+</div>
+
+	<button id="to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 size-11 rounded-full bg-ink text-bg shadow-lg grid place-items-center opacity-0 pointer-events-none translate-y-2 transition-all cursor-pointer">
+		<svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.6L5.3 9.7a.75.75 0 11-1.1-1.04l5.25-5.5a.75.75 0 011.1 0l5.25 5.5a.75.75 0 11-1.1 1.04L10.75 5.6v10.65A.75.75 0 0110 17z" clip-rule="evenodd"/></svg>
+	</button>
 </Main>
+
+<script>
+	const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+	const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+
+	// ---------- Theme ----------
+	$("#theme-toggle").addEventListener("click", () => {
+		const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+		document.documentElement.dataset.theme = next;
+		try { localStorage.setItem("theme", next); } catch {}
+	});
+
+	// ---------- Filtering ----------
+	const search = $<HTMLInputElement>("#search");
+	const rows = $$("[data-row]");
+	const catGroups = $$("[data-cat-group]");
+	const months = $$("[data-month]");
+	const sections = $$("[data-year]");
+	const total = rows.reduce((n, r) => n + r.querySelectorAll("[data-type]").length, 0);
+
+	const state = { q: "", cats: new Set<string>() };
+
+	function apply() {
+		const terms = state.q.toLowerCase().split(/[\s,]+/).filter(Boolean);
+		let shown = 0;
+
+		for (const row of rows) {
+			// "other" is the Legacy filter: it also takes every release with the "legacy" tag
+			const okCat = state.cats.size === 0 || state.cats.has(row.dataset.cat!) || (state.cats.has("other") && row.dataset.gen === "previous");
+			let okSearch = true;
+			const sizes = row.querySelectorAll<HTMLElement>("[data-type]");
+			if (terms.length) {
+				let hits = 0;
+				sizes.forEach((s) => {
+					const m = terms.some((t) => s.dataset.type!.includes(t));
+					s.classList.toggle("match", m);
+					if (m) hits++;
+				});
+				okSearch = hits > 0;
+				if (okSearch && okCat) shown += hits;
+			} else {
+				sizes.forEach((s) => s.classList.remove("match"));
+				if (okCat) shown += sizes.length;
+			}
+			row.hidden = !(okCat && okSearch);
+		}
+
+		for (const g of catGroups) g.hidden = !g.querySelector("[data-row]:not([hidden])");
+		for (const m of months) m.hidden = !m.querySelector("[data-cat-group]:not([hidden])");
+
+		const filtering = terms.length > 0 || state.cats.size > 0;
+		for (const s of sections) {
+			s.hidden = !s.querySelector("[data-month]:not([hidden])");
+		}
+
+		$("#empty").hidden = shown > 0;
+		$("#reset").hidden = !filtering;
+		$("#result-summary").innerHTML = filtering
+			? `Showing <strong class="text-fg tabular-nums">${shown.toLocaleString("en-US")}</strong> of ${total.toLocaleString("en-US")} instance types`
+			: `Showing all <strong class="text-fg tabular-nums">${total.toLocaleString("en-US")}</strong> instance types`;
+
+		// Persist filters in the URL so views can be shared
+		const params = new URLSearchParams();
+		if (state.q) params.set("q", state.q);
+		if (state.cats.size) params.set("cat", [...state.cats].join(","));
+		const qs = params.toString();
+		history.replaceState(null, "", qs ? `?${qs}${location.hash}` : location.pathname + location.hash);
+	}
+
+	function syncControls() {
+		search.value = state.q;
+		$$("[data-cat-filter]").forEach((b) => b.setAttribute("aria-pressed", String(state.cats.has(b.dataset.catFilter!))));
+	}
+
+	let t: number | undefined;
+	search.addEventListener("input", () => {
+		clearTimeout(t);
+		t = window.setTimeout(() => { state.q = search.value.trim(); apply(); }, 80);
+	});
+	$$("[data-cat-filter]").forEach((b) =>
+		b.addEventListener("click", () => {
+			const k = b.dataset.catFilter!;
+			state.cats.has(k) ? state.cats.delete(k) : state.cats.add(k);
+			syncControls(); apply();
+		})
+	);
+	const reset = () => { state.q = ""; state.cats.clear(); syncControls(); apply(); };
+	$("#reset").addEventListener("click", reset);
+	$("#empty-reset").addEventListener("click", reset);
+
+	// Keyboard: "/" focuses search, Escape clears it
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "/" && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+		else if (e.key === "Escape" && document.activeElement === search) { state.q = ""; search.value = ""; apply(); search.blur(); }
+	});
+
+	const toTop = $("#to-top");
+	let ticking = false;
+	window.addEventListener("scroll", () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(() => {
+			const show = scrollY > 900;
+			toTop.classList.toggle("opacity-0", !show);
+			toTop.classList.toggle("pointer-events-none", !show);
+			toTop.classList.toggle("translate-y-2", !show);
+			ticking = false;
+		});
+	}, { passive: true });
+	toTop.addEventListener("click", () => scrollTo({ top: 0 }));
+
+	// Keep anchor jumps clear of the sticky toolbar, whatever its height
+	const toolbar = $("#toolbar");
+	new ResizeObserver(() => {
+		document.documentElement.style.scrollPaddingTop = `${toolbar.offsetHeight + 16}px`;	}).observe(toolbar);
+
+	// ---------- Init from URL ----------
+	const params = new URLSearchParams(location.search);
+	state.q = params.get("q") ?? "";
+	(params.get("cat") ?? "").split(",").filter(Boolean).forEach((c) => state.cats.add(c));
+	syncControls();
+	apply();
+</script>

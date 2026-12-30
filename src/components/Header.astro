@@ -1,33 +1,140 @@
 ---
-import timelineData from "../../public/timeline.json";
-const { release } = timelineData;
+import { instances, release, published, buildTimeline, getFamily, fleetBranches } from "../lib/timeline";
+import Marks from "./Marks.astro";
+
+const years = buildTimeline();
+const families = new Set(instances.map((i) => getFamily(i.instance_type))).size;
+const latest = years[0];
+const first = years.at(-1)!;
+const stats = [
+	{ key: "instances.length", value: instances.length.toLocaleString("en-US"), label: "Instance types" },
+	{ key: "families", value: families.toLocaleString("en-US"), label: "Families" },
+	{ key: "years", value: `${first.year}-${latest.year}`, label: "Years covered" },
+	{ key: `year == ${latest.year}`, value: latest.count.toLocaleString("en-US"), label: `Released in ${latest.year}` },
+];
+
+// Release activity per year, oldest → newest, for the panel facts
+const byYear = [...years].reverse();
+const busiest = byYear.reduce((a, b) => (b.count > a.count ? b : a));
+// Category branches and flagship families for the relay figure
+const hairlineFleet = fleetBranches();
 ---
-<header>
-	<div class="w-full mx-auto content-center p-8">
-		<p class="font-medium text-2xl text-gray-700">AWS EC2 instance timeline</p>
-		<p class="text-lg font-light text-gray-500 pb-4">A historical overview of instance releases</p>
-		<!-- BADGES -->
-		<div class="flex flex-wrap items-center gap-2">
-			<span class="inline-flex">
-				<span class="text-xs py-1 px-3 rounded-l text-gray-600 bg-gray-100">Source</span>
-				<span class="text-xs py-1 px-3 rounded-r text-gray-100 bg-aws-100">
-					<a href="https://github.com/nrollr/ec2-timeline">GitHub</a>
-				</span>
+<!-- Top bar (full width) -->
+<div class="span-full rule-b bar-bg">
+	<div class="wrap h-14 flex items-center justify-between gap-4">
+		<a href="/" class="flex items-center gap-0.5 font-medium tracking-tight text-fg">
+			<span class="grid place-items-center size-7 text-black dark:text-white">
+				<svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm14 1a1 1 0 11-2 0 1 1 0 012 0zM2 13a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zm14 1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/></svg>
 			</span>
-			<span class="inline-flex">
-				<span class="text-xs py-1 px-3 rounded-l text-gray-600 bg-gray-100">Format</span>
-				<span class="text-xs py-1 px-3 rounded-r text-gray-100 bg-aws-100">
-					<a href="https://instancetyp.es/timeline.json">JSON</a>
-				</span>
-			</span>
+			<span>instancetyp.es</span>
+		</a>
+		<a href="https://github.com/nrollr/ec2-timeline/releases" class="hidden sm:inline-flex mr-auto items-center h-7 px-3 rounded-full bg-surface-2 text-xs font-medium text-muted hover:text-fg ring-1 ring-inset ring-hairline transition-colors">{release}</a>
+		<nav class="flex items-center gap-1 text-sm">
+			<a href="https://github.com/nrollr/ec2-timeline" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-muted hover:text-fg hover:bg-surface-2 transition-colors">
+				<svg viewBox="0 0 16 16" fill="currentColor" class="size-4" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+				<span class="hidden sm:inline">GitHub</span>
+			</a>
+			<button id="theme-toggle" type="button" class="inline-grid place-items-center size-8 rounded-full text-muted hover:text-fg hover:bg-surface-2 transition-colors cursor-pointer" aria-label="Toggle dark mode">
+				<svg class="size-4 dark-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+				<svg class="size-4 light-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+			</button>
+		</nav>
+	</div>
+</div>
+
+<!-- Hero -->
+<header class="relative pt-14 sm:pt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-start">
+	<div class="lg:col-start-1 lg:row-start-1">
+		<!-- <p class="annot px-4 sm:px-6 mb-2">// AWS EC2 · {first.year} → {latest.year}</p> -->
+		<h1 class="px-4 sm:px-6 py-1 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.25rem] font-medium tracking-tighter text-fg text-balance">
+			Every EC2 instance type, in the order it launched.
+		</h1>
+
+		<p class="px-4 sm:px-6 mt-8 py-2 text-base sm:text-lg text-muted">
+			<span class="block max-w-xl">A historical overview of AWS EC2 instance releases - searchable, filterable, and linked to official announcements.</span>
+		</p>
+		<p class="px-4 sm:px-6 mt-2 font-mono text-[0.8125rem] leading-5 text-muted">Last update: {published}</p>
+
+		<div class="mt-8 px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+			<a href="#timeline-top" class="btn btn-primary">
+				Browse the timeline
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+			</a>
+			<a href="/timeline.json" class="btn btn-secondary" target="_blank" rel="noopener">
+				<span class="font-mono text-xs text-subtle">{"{ }"}</span>
+				timeline.json
+			</a>
 		</div>
-		<div class="mt-2">
-			<span class="inline-flex">
-				<span class="text-xs py-1 px-3 rounded-l text-gray-600 bg-gray-100">Release</span>
-				<span class="text-xs py-1 px-3 rounded-r text-white bg-aws-100">
-					<a href="https://github.com/nrollr/ec2-timeline/releases">{release}</a>
-				</span>
-			</span>
+	</div>
+
+	<!-- Static figure: EC2 as a relay hub, categories as branches, families as leaves (Hairline engine, see public/hairline).
+	     Shown in its rest pose: no tour, and pointer-events-none keeps it from answering the pointer. -->
+	<div class="relative lg:col-start-2 lg:row-start-1 lg:self-stretch lg:flex lg:items-center mt-12 lg:mt-0 py-6 lg:py-0 px-4 sm:px-6 lg:px-0">
+		<div class="line-grid line-grid-fade absolute -inset-x-4 top-0 -bottom-6 lg:-left-10 lg:right-0 lg:-bottom-16 pointer-events-none" aria-hidden="true"></div>
+		<div class="relative mx-auto w-full max-w-120">
+			<div id="hl-stage" class="w-full my-[-8%] lg:my-0 lg:scale-[1.18] pointer-events-none"></div>
+		</div>
+	</div>
+
+	<!-- Launches per year panel -->
+	<div class="lg:col-span-2 mt-6 lg:mt-16 rule-y relative grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+		<Marks />
+		<div class="relative px-4 sm:px-6 py-8 lg:py-10 lg:border-r border-hairline">
+			<h2 class="text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-fg text-balance">Launches per year</h2>
+			<p class="mt-3 text-muted max-w-md">
+				From a single <span class="text-fg">m1.small</span> in {first.year} to {latest.count.toLocaleString("en-US")} new instance types in {latest.year}.
+			</p>
+			<ul class="mt-5 space-y-2 text-sm text-muted">
+				{[
+					`Busiest year: ${busiest.year} with ${busiest.count} new instances`,
+					`${families.toLocaleString("en-US")} instance families in total`,
+					`Every entry links to its AWS announcement`,
+				].map((t) => (
+					<li class="flex items-start gap-2.5">
+						<svg class="mt-0.5 size-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
+						{t}
+					</li>
+				))}
+			</ul>
+			<a href={`#y${latest.year}`} class="btn btn-secondary mt-6 h-9 text-[0.8125rem]">
+				Jump to {latest.year}
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
+			</a>
+		</div>
+		<!-- EC2 by the numbers -->
+		<div class="relative pattern-dots flex flex-col border-t lg:border-t-0 border-hairline">
+			<p class="px-4 sm:px-6 py-4 font-mono text-[11px] leading-5 uppercase tracking-[0.14em] text-muted border-b border-hairline">EC2 by the numbers</p>
+			<dl class="flex-1 grid grid-cols-2">
+				{stats.map((s, i) => (
+					<div class:list={["px-4 sm:px-6 py-6 lg:py-8 flex flex-col justify-end", i % 2 === 0 && "border-r border-hairline", i < 2 && "border-b border-hairline"]}>
+						<dt class="text-sm text-muted">{s.label}</dt>
+						<dd class="mt-1 text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-fg tabular-nums whitespace-nowrap">{s.value}</dd>
+					</div>
+				))}
+			</dl>
 		</div>
 	</div>
 </header>
+
+<script is:inline src="/hairline/kernel.js"></script>
+<script is:inline define:vars={{ hairlineFleet }}>
+	// Host for the Hairline figure: mounts it into #hl-stage at rest. No tour is played, so it stays still.
+	window.HAIRLINE_FLEET = hairlineFleet;
+	window.hairline = (figure) => {
+		const stage = document.getElementById("hl-stage");
+		if (!stage || !window.HL) return;
+		HL.inject(document);
+		stage.setAttribute("data-hairline", figure.name);
+		stage.setAttribute("role", "img");
+		stage.setAttribute("aria-label", figure.means);
+		const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+		const read = { textContent: "" }; // the figure's read-out isn't shown on the page
+		figure.mount({ stage, svg, read }, figure.range[1]);
+	};
+</script>
+<script is:inline src="/hairline/fleet.js"></script>
+
+<style>
+	:global([data-theme="dark"]) .dark-hide { display: none; }
+	:global([data-theme="light"]) .light-hide { display: none; }
+</style>

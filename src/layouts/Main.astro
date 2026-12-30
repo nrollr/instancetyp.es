@@ -15,16 +15,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="en">
-<head>
+	<head>
 		<meta charset="utf-8" />
-		<meta http-equiv="x-ua-compatible" content="ie=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="description" content={description} />
 		<meta name="keywords" content="AWS, Amazon Web Services, Amazon Elastic Cloud Compute, EC2, Instance Types, Timeline" />
+		<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0b0f15" media="(prefers-color-scheme: dark)" />
 		<title>{title}</title>
 		<link rel="canonical" href={canonicalURL} />
-		<link rel="icon" href="/svg/favicon.svg">
-		<link rel="mask-icon" href="/svg/favicon.svg">
+		<link rel="icon" href="/svg/favicon.svg" />
+		<link rel="mask-icon" href="/svg/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
@@ -36,8 +37,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<script is:inline>
+			(() => {
+				let t = null;
+				try { t = localStorage.getItem("theme"); } catch {}
+				if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
 	</head>
-	<body class="font-sans">
+	<body class="font-sans antialiased min-h-screen">
 		<slot />
 	</body>
 </html>

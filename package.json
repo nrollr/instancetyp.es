@@ -1,6 +1,6 @@
 {
   "name": "ec2-timeline",
-  "version": "2.3.5",
+  "version": "2.4.0",
   "description": "A historical overview of AWS EC2 instance releases",
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   },
