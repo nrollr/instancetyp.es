@@ -27,7 +27,7 @@ const chips = filterChips();
 						type="search"
 						autocomplete="off"
 						spellcheck="false"
-						placeholder="Search instance types, eg. x9g, r9gd.2xlarge ..."
+						placeholder="Search instance types, eg. x9g, m*idn, r9gd.2xlarge ..."
 						class="w-full h-10 pl-9 pr-12 rounded-xl border border-line bg-surface text-sm text-fg placeholder:text-subtle outline-none focus:border-link focus:ring-4 focus:ring-(--ring) transition-shadow"
 					/>
 					<kbd class="hidden sm:grid absolute right-2.5 top-1/2 -translate-y-1/2 h-5 min-w-5 px-1.5 place-items-center rounded border border-line text-[11px] font-mono text-subtle">/</kbd>
@@ -121,8 +121,15 @@ const chips = filterChips();
 
 	const state = { q: "", cats: new Set<string>() };
 
+	function matcher(term: string): (type: string) => boolean {
+		if (!term.includes("*")) return (type) => type.includes(term);
+		const pattern = term.split(/\*+/).map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^.]*");
+		const re = new RegExp(`^${pattern}${term.includes(".") ? "" : "\\."}`);
+		return (type) => re.test(type);
+	}
+
 	function apply() {
-		const terms = state.q.toLowerCase().split(/[\s,]+/).filter(Boolean);
+		const terms = state.q.toLowerCase().split(/[\s,]+/).filter(Boolean).map(matcher);
 		let shown = 0;
 
 		for (const row of rows) {
@@ -133,7 +140,7 @@ const chips = filterChips();
 			if (terms.length) {
 				let hits = 0;
 				sizes.forEach((s) => {
-					const m = terms.some((t) => s.dataset.type!.includes(t));
+					const m = terms.some((matches) => matches(s.dataset.type!));
 					s.classList.toggle("match", m);
 					if (m) hits++;
 				});
